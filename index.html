@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ElCris - Un youtuber sin fin</title>
+    
+    <!-- Importando fuentes de Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Poppins:wght@300;400;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        /* Variables de colores (Modo Oscuro por defecto) */
+        :root {
+            --bg-color: #121212;
+            --text-color: #ffffff;
+            --accent-color: #ff3366;
+            --timeline-bg: #1e1e1e;
+            --btn-bg: #ffffff;
+            --btn-text: #121212;
+        }
+
+        /* Variables de colores (Modo Claro/Normal) */
+        body.light-mode {
+            --bg-color: #f4f4f9;
+            --text-color: #222222;
+            --accent-color: #d11a4b;
+            --timeline-bg: #ffffff;
+            --btn-bg: #121212;
+            --btn-text: #ffffff;
+        }
+
+        /* Estilos generales */
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            transition: background-color 0.4s ease, color 0.4s ease;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Botón de tema */
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: var(--btn-bg);
+            color: var(--btn-text);
+            border: none;
+            padding: 10px 20px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+            transition: transform 0.2s ease, background-color 0.4s ease;
+            z-index: 1000;
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.05);
+        }
+
+        /* Cabecera */
+        .header {
+            margin-top: 50px;
+            margin-bottom: 40px;
+        }
+
+        .pre-title {
+            font-family: 'Caveat', cursive;
+            font-size: 3rem;
+            color: var(--accent-color);
+            margin: 0;
+            transform: rotate(-5deg);
+            display: inline-block;
+        }
+
+        .main-title {
+            font-size: 5rem;
+            font-weight: 900;
+            margin: 0;
+            line-height: 1;
+            letter-spacing: -2px;
+            text-transform: uppercase;
+        }
+
+        .description {
+            font-size: 1.2rem;
+            font-weight: 300;
+            margin-top: 10px;
+            opacity: 0.8;
+        }
+
+        /* Efecto de escritura */
+        .about-section {
+            min-height: 100px;
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            padding: 20px;
+            border-radius: 10px;
+            background: var(--timeline-bg);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: left;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 1s forwards 0.5s;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 3px;
+            height: 1.1rem;
+            background-color: var(--accent-color);
+            animation: blink 0.7s infinite;
+            vertical-align: middle;
+        }
+
+        /* Línea de tiempo */
+        .timeline {
+            position: relative;
+            max-width: 600px;
+            margin: 0 auto 50px auto;
+            text-align: left;
+            opacity: 0; /* Se muestra después de escribir */
+            transition: opacity 1s ease;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background-color: var(--accent-color);
+            top: 0;
+            bottom: 0;
+            left: 20px;
+            margin-left: -2px;
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            background-color: inherit;
+            width: 100%;
+            box-sizing: border-box;
+            margin-bottom: 20px;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            right: -8px;
+            background-color: var(--bg-color);
+            border: 4px solid var(--accent-color);
+            top: 15px;
+            border-radius: 50%;
+            z-index: 1;
+            left: 12px;
+        }
+
+        .timeline-content {
+            padding: 20px;
+            background-color: var(--timeline-bg);
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .timeline-year {
+            font-weight: 700;
+            color: var(--accent-color);
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        /* Sección de video */
+        .video-section {
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(128, 128, 128, 0.2);
+        }
+
+        .video-section h2 {
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+            height: 0;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Animaciones */
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <button class="theme-toggle" id="themeBtn" onclick="toggleTheme()">Cambiar a Normal</button>
+
+    <div class="container">
+        <!-- Cabecera -->
+        <header class="header">
+            <h3 class="pre-title">HEEEY</h3>
+            <h1 class="main-title">ElCris</h1>
+            <p class="description">Un youtuber sin fin.</p>
+        </header>
+
+        <!-- Sección Acerca de / Escritura -->
+        <div class="about-section">
+            <span id="typedText"></span><span class="cursor"></span>
+        </div>
+
+        <!-- Línea de tiempo / Etapas -->
+        <div class="timeline" id="timelineSection">
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-year">2022</div>
+                    <p>Empezó creando contenido, su sueño, su inspiración. Partió full, cómo todos.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-year">2023</div>
+                    <p>Tuvo críticas, fue críticado y pensó en enfocarse en videojuegos, lo cuál convirtió todo sus críticas en "apoyo".</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-year">2024</div>
+                    <p>Estaba semi-retirado, ya no hacía tanto contenido cómo antes. Su contenido fue quedando aburrido.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-year">2025</div>
+                    <p>Lo último fue un video chistoso, lo cuál consiguió 140 mil visitas (actualmente) y después dijo adiós.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-year">2026 (actual)</div>
+                    <p>Volvió del retiro con el nombre "ElCris" algo que actualmente dejó loco a su comunidad.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección de Video -->
+        <div class="video-section">
+            <h2>Último vídeo subido</h2>
+            <div class="video-container">
+                <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/tBIly6WpFvM?si=5WrX7plGDwT3QJPR" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts de la página -->
+    <script>
+        // Función para cambiar el tema
+        function toggleTheme() {
+            const body = document.body;
+            const btn = document.getElementById('themeBtn');
+            body.classList.toggle('light-mode');
+            
+            if (body.classList.contains('light-mode')) {
+                btn.textContent = 'Cambiar a Oscuro';
+            } else {
+                btn.textContent = 'Cambiar a Normal';
+            }
+        }
+
+        // Configuración del efecto de máquina de escribir
+        const textToType = "Quién es: un humano con el sueño de ser youtuber. Partió con el nombre aleatorio, pero luego se quiso identificarse. ElCris, su nuevo nombre.\n\nLas etapas de ElCris:";
+        const typedTextElement = document.getElementById('typedText');
+        const timelineSection = document.getElementById('timelineSection');
+        let index = 0;
+
+        function typeWriter() {
+            if (index < textToType.length) {
+                // Si hay un salto de línea, insertar un <br>
+                if (textToType.charAt(index) === '\n') {
+                    typedTextElement.innerHTML += '<br>';
+                } else {
+                    typedTextElement.innerHTML += textToType.charAt(index);
+                }
+                index++;
+                setTimeout(typeWriter, 40); // Velocidad de escritura
+            } else {
+                // Cuando termine de escribir, mostrar la línea de tiempo
+                setTimeout(() => {
+                    timelineSection.style.opacity = '1';
+                }, 500);
+            }
+        }
+
+        // Iniciar el efecto de escritura 1 segundo después de cargar la página
+        window.onload = () => {
+            setTimeout(typeWriter, 1000);
+        };
+    </script>
+
+</body>
+</html>
